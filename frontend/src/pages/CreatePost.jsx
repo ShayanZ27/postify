@@ -34,7 +34,7 @@ export default function CreatePost() {
             navigate('/feed');
         } catch (error) {
             console.error("Upload failed", error);
-            alert("Upload failed. Please try again.");
+            alert("Upload failed. If the server was sleeping, please try again in a few seconds!");
             setUploading(false);
         }
     };
@@ -70,7 +70,7 @@ export default function CreatePost() {
                     </div>
 
                     <button type="submit" className="primary-btn submit-btn" disabled={uploading || !image}>
-                        {uploading ? "Uploading..." : "Share Post"}
+                        {uploading ? "Uploading... (Might take 50s if waking up)" : "Share Post"}
                     </button>
                 </form>
             </div>

@@ -6,6 +6,7 @@ import './Feed.css';
 export default function Feed() {
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         const fetchPosts = async () => {
@@ -14,6 +15,7 @@ export default function Feed() {
                 setPosts(response.data.data.reverse()); // latest first
             } catch (error) {
                 console.error("Error fetching posts:", error);
+                setError("Failed to fetch posts. If the server was sleeping, please refresh!");
             } finally {
                 setLoading(false);
             }
@@ -25,7 +27,9 @@ export default function Feed() {
         <div className="feed-container">
             <h1 className="page-title">Your Feed</h1>
             {loading ? (
-                <div className="loading-spinner">Loading amazing posts...</div>
+                <div className="loading-spinner">Loading amazing posts... (Might take 50s if server is waking up)</div>
+            ) : error ? (
+                <div className="empty-state glass" style={{color: 'var(--error-color)'}}>{error}</div>
             ) : posts.length === 0 ? (
                 <div className="empty-state glass">No posts yet. Be the first to upload!</div>
             ) : (
