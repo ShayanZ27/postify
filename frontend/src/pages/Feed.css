@@ -1,0 +1,24 @@
+.feed-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+.page-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+.loading-spinner, .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+.empty-state {
+    border-radius: var(--radius-lg);
+}
